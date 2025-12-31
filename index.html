@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year Simpa</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background: linear-gradient(to bottom, #ffe6f0, #ffd6e8);
+        overflow-x: hidden;
+        color: #5a2a3c;
+    }
+
+    /* Falling hearts */
+    .heart {
+        position: fixed;
+        top: -10px;
+        font-size: 18px;
+        color: rgba(255, 105, 180, 0.6);
+        animation: fall linear infinite;
+        z-index: 0;
+    }
+
+    @keyframes fall {
+        0% {
+            transform: translateY(-10px);
+            opacity: 0.8;
+        }
+        100% {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+
+    .container {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 40px 20px;
+        position: relative;
+        z-index: 1;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+    }
+
+    /* Glossy name */
+    .name {
+        font-size: 3rem;
+        font-weight: 700;
+        background: linear-gradient(90deg, #ff5fa2, #ff9acb, #ff5fa2);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shine 3s linear infinite;
+        margin-bottom: 30px;
+    }
+
+    @keyframes shine {
+        to {
+            background-position: 200% center;
+        }
+    }
+
+    .quote-box {
+        max-width: 700px;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(255, 182, 193, 0.4);
+        margin-bottom: 40px;
+    }
+
+    .quote {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        min-height: 120px;
+    }
+
+    .from {
+        font-size: 1.2rem;
+        margin-top: 20px;
+        font-weight: 500;
+    }
+
+    .from span {
+        color: #ff4d88;
+        font-weight: 600;
+    }
+
+    /* Smooth scroll */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    @media (max-width: 600px) {
+        h1 {
+            font-size: 2rem;
+        }
+        .name {
+            font-size: 2.4rem;
+        }
+        .quote {
+            font-size: 1rem;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Hearts -->
+<script>
+    const heartCount = 15; // not too much
+    for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 5 + Math.random() * 5 + "s";
+        heart.style.fontSize = 14 + Math.random() * 10 + "px";
+        document.body.appendChild(heart);
+    }
+</script>
+
+<div class="container">
+    <h1>Happy New Year</h1>
+
+    <div class="name">Simpa</div>
+
+    <div class="quote-box">
+        <div class="quote" id="typing"></div>
+    </div>
+
+    <div class="from">
+        From <span>Deepu ❤️</span>
+    </div>
+</div>
+
+<script>
+    const text = 
+    "May this New Year bring you gentle moments, peaceful days, and countless reasons to smile. ✨\n\n" +
+    "May your heart feel lighter, your dreams feel closer, and your days be wrapped in warmth and happiness. 🌸\n\n" +
+    "You deserve a year as beautiful and kind as your soul.";
+
+    let index = 0;
+    const speed = 40;
+
+    function typeEffect() {
+        if (index < text.length) {
+            document.getElementById("typing").innerHTML += text.charAt(index);
+            index++;
+            setTimeout(typeEffect, speed);
+        }
+    }
+
+    window.onload = typeEffect;
+</script>
+
+</body>
+</html>
